@@ -17,4 +17,8 @@ export class TaskListComponent implements OnInit {
 
     console.log("done");
   }
+
+  addTask() {
+    this.store.addTask("New task random", "high");
+  }
 }

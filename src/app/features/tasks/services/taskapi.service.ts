@@ -17,14 +17,18 @@ export class TaskApiService {
   }
 
   async createTask(title: string, priority: Task['priority']): Promise<Task> {
-    const { data, error } = await this.supabase
+    const { data: { user }, error } = await this.supabase.auth.getUser();
+    if (error) throw error;
+    if (!user) throw new Error('You must be signed in to create a task');
+
+    const { data, error: insertError } = await this.supabase
       .from('tasks')
-      .insert({ title, priority })
+      .insert({ title, priority, user_id: user.id })
       .select()
       .single();
 
-    if (error) throw error;
-    return data as Task;
+    if (insertError) throw insertError;
+    return data;
   }
 
   async updateTask(id: number, changes: Partial<Task>): Promise<Task> {
