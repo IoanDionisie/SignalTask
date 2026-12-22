@@ -40,4 +40,27 @@ export class AuthService {
     const { error } = await this.supabase.auth.signOut();
     if (error) throw error;
   }
+
+  async sendPasswordReset(email: string): Promise<void> {
+    const { error } = await this.supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/auth/reset-password`,
+    });
+
+    if (error) throw error;
+    }
+
+  async updatePassword(password: string): Promise<void> {
+      const { data: { session }, error } =
+      await this.supabase.auth.getSession();
+
+      if (error) throw error;
+      if (!session) {
+        throw new Error('Reset session missing. Request a new reset link and open it in this browser.');
+      }
+
+      const { error: updateError } =
+      await this.supabase.auth.updateUser({ password });
+
+      if (updateError) throw updateError;
+    }
 }

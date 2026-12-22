@@ -30,6 +30,18 @@
       </div>
 
       <button
+      class="forgot-password"
+      type="button"
+      [disabled]="resetting()"
+      (click)="sendPasswordReset()"
+        >
+      {{ resetting() ? 'Sending link…' : 'Forgot password?' }}
+      </button>
+
+      <p class="reset-message" aria-live="polite">{{ resetMessage() }}</p>
+      <p class="error-message" role="alert">{{ resetError() }}</p>
+
+      <button
         class="login-button"
         type="submit"
         [disabled]="form.invalid || submitting()"

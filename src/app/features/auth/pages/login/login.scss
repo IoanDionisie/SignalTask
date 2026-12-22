@@ -143,3 +143,29 @@ form {
     }
   }
 }
+
+.forgot-password {
+  justify-self: end;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #5143c5;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.6;
+  }
+}
+
+.reset-message {
+  color: #18794e;
+  font-size: 0.9rem;
+}

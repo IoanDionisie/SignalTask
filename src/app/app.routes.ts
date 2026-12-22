@@ -5,7 +5,6 @@ export const routes: Routes = [
   { path: '', redirectTo: 'auth/register', pathMatch: 'full' },
   {
     path: 'auth',
-    canActivate: [authPageGuard],
     loadChildren: () =>
       import('./features/auth/auth.routes').then(m => m.AUTH_ROUTES),
   },

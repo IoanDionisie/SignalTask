@@ -1,9 +1,9 @@
 <div class="app-shell">
-
+ 
   <header class="navbar">
     <a class="brand" routerLink="/tasks">SignalTask</a>
-     @if (auth.user(); as user) {
-    <nav class="nav-links" aria-label="Main navigation">
+     @if (auth.user() && !isResetPasswordPage()) {
+  <nav class="nav-links" aria-label="Main navigation">
       <a routerLink="/tasks" routerLinkActive="active">Tasks</a>
       <a routerLink="/settings" routerLinkActive="active">Settings</a>
     </nav>
@@ -18,6 +18,10 @@
   </header>
 
   <main class="main-content">
+     <p> 
+       {{ isResetPasswordPage()}}
+
+  </p>
     <router-outlet />
   </main>
 </div>

@@ -15,6 +15,32 @@ export class Login {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
 
+  readonly resetMessage = signal('');
+  readonly resetError = signal('');
+  readonly resetting = signal(false);
+
+  async sendPasswordReset(): Promise<void> {
+    const emailControl = this.form.controls.email;
+
+    if (emailControl.invalid || this.resetting()) {
+      emailControl.markAsTouched();
+      return;
+    }
+
+    this.resetting.set(true);
+    this.resetMessage.set('');
+    this.resetError.set('');
+
+    try {
+      await this.auth.sendPasswordReset(emailControl.value);
+      this.resetMessage.set('If an account exists for that email, a reset link will be sent.');
+    } catch (error) {
+      this.resetError.set(error instanceof Error ? error.message : 'Could not send reset email.');
+    } finally {
+      this.resetting.set(false);
+    }
+  }
+
   readonly submitting = signal(false);
   readonly errorMessage = signal('');
 
