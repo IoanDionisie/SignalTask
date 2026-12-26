@@ -128,3 +128,9 @@
   flex-direction: column;
   padding: 0;
 }
+
+.app-logo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}

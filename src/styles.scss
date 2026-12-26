@@ -1,1 +1,51 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* Custom classes */
+.flex-justify-end {
+  display: flex;
+  justify-content: end;
+}
+
+.add-button {
+    padding: 0.6rem 0.9rem;
+    border: 1px solid #d9deea;
+    border-radius: 999px;
+    background: #fff;
+    color: #5143c5;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+.ml-20 {
+    margin-left: 20px;
+}
+
+.mr-20 {
+    margin-right: 20px;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+.mb-10 {
+    margin-bottom: 10px;
+}
+
+.ml-10 {
+    margin-left: 10px;
+}
+
+.mr-10 {
+    margin-right: 10px;
+}

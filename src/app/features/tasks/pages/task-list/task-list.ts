@@ -14,8 +14,7 @@ export class TaskListComponent implements OnInit {
 
   ngOnInit() {
     this.store.loadTasks();
-
-    console.log("done");
+    console.log("tasks from store", this.store.tasks);
   }
 
   addTask() {

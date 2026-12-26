@@ -1,3 +1,39 @@
-<p>task-list works!</p>
+<h2>List of tasks</h2>
 
-<button (click)="addTask()"> Add Task </button>
+<div class="table-card">
+  <div class="table-responsive">
+    <table class="tasks-table">
+      <thead>
+        <tr>
+          <th class="col-num">#</th>
+          <th class="col-title">Title</th>
+          <th class="col-desc">Description</th>
+          <th class="col-priority">Priority</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (task of store.tasks(); track task.id) {
+          <tr>
+            <td class="col-num">{{ $index + 1 }}</td>
+            <td class="col-title">{{ task.title }}</td>
+            <td class="col-desc">{{ task.description || '—' }}</td>
+            <td class="col-priority">
+              <span class="priority-badge" [class]="'priority-' + (task.priority || 'low')">
+                {{ task.priority || 'low' }}
+              </span>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4" class="empty-state">
+              No tasks yet. Create your first task above to get started.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="flex-justify-end mt-20">
+    <button class="add-button" (click)="addTask()"> Add Task </button>
+</div>

@@ -1,7 +1,10 @@
 <div class="app-shell">
  
   <header class="navbar">
-    <a class="brand" routerLink="/tasks">SignalTask</a>
+    <div class="app-logo">
+      <img width="50" height="50" src="../assets/img.jpg" alt="image"/>
+      <a class="brand" routerLink="/tasks">SignalTask</a>
+    </div>
      @if (auth.user() && !isResetPasswordPage()) {
     <nav class="nav-links" aria-label="Main navigation">
       <a routerLink="/tasks" routerLinkActive="active">Tasks</a>
