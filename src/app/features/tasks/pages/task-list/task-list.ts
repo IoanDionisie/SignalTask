@@ -1,8 +1,9 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { TaskStore } from '../../services/task.store';
+import { TaskFormModalComponent, TaskFormValue } from '../../components/task-form-modal/task-form-modal';
 
 @Component({
-  imports: [],
+  imports: [TaskFormModalComponent],
   selector: 'app-task-list',
   styleUrl: './task-list.scss',
   templateUrl: './task-list.html',
@@ -10,6 +11,11 @@ import { TaskStore } from '../../services/task.store';
 
 
 export class TaskListComponent implements OnInit {
+  readonly modalError = signal('');
+  readonly submitting = signal(false);
+  readonly isAddModalOpen = signal(false);
+
+
   store = inject(TaskStore);
 
   ngOnInit() {
@@ -17,7 +23,42 @@ export class TaskListComponent implements OnInit {
     console.log("tasks from store", this.store.tasks);
   }
 
-  addTask() {
-    this.store.addTask("New task random", "high");
+  openAddModal() {
+    this.modalError.set('');
+    this.isAddModalOpen.set(true);
+  }
+
+  closeAddModal() {
+    if (this.submitting()) return;
+    this.isAddModalOpen.set(false);
+  }
+
+  async handleCreateTask(taskData: TaskFormValue): Promise<void> {
+    if (this.submitting()) return;
+
+    // 1. Check for duplicate title before calling the store
+    const isDuplicate = this.store.tasks().some(
+      t => t.title.trim().toLowerCase() === taskData.title.toLowerCase()
+    );
+    if (isDuplicate) {
+      this.modalError.set('A task with this title already exists.');
+      return;
+    }
+
+    this.submitting.set(true);
+    this.modalError.set('');
+
+    try {
+      // Update this call if your store.addTask also accepts taskData.description
+      await this.store.addTask(taskData.title, taskData.priority, taskData.description);
+      this.isAddModalOpen.set(false);
+    } catch (error) {
+      this.modalError.set(
+        error instanceof Error ? error.message : 'Unable to create task.'
+      );
+    } finally {
+      this.submitting.set(false);
+    }
   }
 }
+

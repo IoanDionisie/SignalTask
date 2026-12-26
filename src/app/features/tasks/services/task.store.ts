@@ -15,7 +15,7 @@ export class TaskStore {
   readonly loading = this.loadingState.asReadonly();
   readonly pendingCount = computed(() => this.tasksState().filter(t => !t.completed).length);
 
-  async loadTasks() {
+  async loadTasks(): Promise<void> {
     this.loadingState.set(true);
     try {
       const tasks = await this.api.getTasks();
@@ -25,19 +25,18 @@ export class TaskStore {
     }
   }
 
-  async addTask(title: string, priority: Task['priority'] = 'Medium') {
-    const created = await this.api.createTask(title, priority);
-    this.tasksState.update(tasks => [created, ...tasks]);
-  }
-
-  async toggleTask(task: Task) {
+ async addTask(title: string, priority: 'low' | 'medium' | 'high', description = ''): Promise<void> {
+  const newTask = await this.api.createTask(title, priority, description);
+  this.tasksState.update(current => [...current, newTask]);
+}
+  async toggleTask(task: Task): Promise<void> {
     const updated = await this.api.updateTask(task.id, { completed: !task.completed });
     this.tasksState.update(tasks =>
       tasks.map(t => (t.id === updated.id ? updated : t))
     );
   }
 
-  async removeTask(id: number) {
+  async removeTask(id: number): Promise<void> {
     await this.api.deleteTask(id);
     this.tasksState.update(tasks => tasks.filter(t => t.id !== id));
   }

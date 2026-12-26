@@ -35,5 +35,16 @@
   </div>
 </div>
 <div class="flex-justify-end mt-20">
-    <button class="add-button" (click)="addTask()"> Add Task </button>
+    <button class="add-button" (click)="openAddModal()"> Add Task </button>
 </div>
+
+@if (isAddModalOpen()) {
+  <app-task-form-modal
+    heading="New Task"
+    submitLabel="Create Task"
+    [submitting]="submitting()"
+    [errorMessage]="modalError()"
+    (save)="handleCreateTask($event)"
+    (cancel)="closeAddModal()"
+  />
+}

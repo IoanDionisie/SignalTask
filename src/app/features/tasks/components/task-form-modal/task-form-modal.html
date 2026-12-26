@@ -1,0 +1,75 @@
+<div class="modal-backdrop" (click)="!submitting() && cancel.emit()">
+  <div
+    class="modal-card"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-heading"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="modal-header">
+      <h2 id="modal-heading">{{ heading() }}</h2>
+      <button
+        class="close-button"
+        type="button"
+        aria-label="Close modal"
+        [disabled]="submitting()"
+        (click)="cancel.emit()"
+      >
+        &times;
+      </button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="form-field">
+        <label for="task-title">Title</label>
+        <input
+          id="task-title"
+          type="text"
+          formControlName="title"
+          placeholder="e.g. Finish sprint report"
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="task-desc">Description</label>
+        <textarea
+          id="task-desc"
+          rows="3"
+          formControlName="description"
+          placeholder="Optional details..."
+        ></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="task-priority">Priority</label>
+        <select id="task-priority" formControlName="priority">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+
+      @if (errorMessage()) {
+        <p class="error-text">{{ errorMessage() }}</p>
+      }
+
+      <div class="modal-actions">
+        <button
+          class="secondary-button"
+          type="button"
+          [disabled]="submitting()"
+          (click)="cancel.emit()"
+        >
+          Cancel
+        </button>
+        <button
+          class="primary-button"
+          type="submit"
+          [disabled]="form.invalid || submitting()"
+        >
+          {{ submitting() ? 'Saving...' : submitLabel() }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

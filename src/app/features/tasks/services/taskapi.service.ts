@@ -5,30 +5,38 @@ import { Task } from '../models/task.model';
 @Injectable({ providedIn: 'root' })
 export class TaskApiService {
   private supabase = inject(SupabaseService).client;
+async getTasks(): Promise<Task[]> {
+  const { data, error } = await this.supabase
+    .from('tasks')
+    .select('*')
+    .order('created_at', { ascending: true }); // or .order('id', { ascending: true }) if you don't have created_at
 
-  async getTasks(): Promise<Task[]> {
-    const { data, error } = await this.supabase
-      .from('tasks')
-      .select('*')
-      .order('created_at', { ascending: false });
-
-    if (error) throw error;
-    return data as Task[];
+  if (error) {
+    throw new Error(error.message);
   }
 
-  async createTask(title: string, priority: Task['priority']): Promise<Task> {
-    const { data: { user }, error } = await this.supabase.auth.getUser();
-    if (error) throw error;
-    if (!user) throw new Error('You must be signed in to create a task');
+  return (data ?? []) as Task[];
+}
 
-    const { data, error: insertError } = await this.supabase
+  async createTask( title: string, priority: string, description = ''): Promise<Task> {
+    const { data, error } = await this.supabase
       .from('tasks')
-      .insert({ title, priority, user_id: user.id })
+      .insert({
+        title: title.trim(),
+        description: description.trim() || null,
+        priority,
+      })
       .select()
       .single();
 
-    if (insertError) throw insertError;
-    return data;
+    if (error) {
+      if (error.code === '23505') {
+        throw new Error('A task with this title already exists.');
+      }
+      throw new Error(error.message);
+    }
+
+    return data as Task;
   }
 
   async updateTask(id: number, changes: Partial<Task>): Promise<Task> {
