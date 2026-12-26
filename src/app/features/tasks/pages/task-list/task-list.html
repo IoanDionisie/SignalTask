@@ -9,6 +9,7 @@
           <th class="col-title">Title</th>
           <th class="col-desc">Description</th>
           <th class="col-priority">Priority</th>
+          <th class="col-priority">Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -21,6 +22,10 @@
               <span class="priority-badge" [class]="'priority-' + (task.priority || 'low')">
                 {{ task.priority || 'low' }}
               </span>
+            </td>
+            <td class="actions">
+                <button class="edit-task" (click)="editTask(task)">Edit</button>
+                <button class="delete-task" (click)="removeTask(task)">Remove</button>
             </td>
           </tr>
         } @empty {

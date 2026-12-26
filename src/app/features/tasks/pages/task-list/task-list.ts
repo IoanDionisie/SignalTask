@@ -1,6 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { TaskStore } from '../../services/task.store';
 import { TaskFormModalComponent, TaskFormValue } from '../../components/task-form-modal/task-form-modal';
+import { Task } from '../../models/task.model';
 
 @Component({
   imports: [TaskFormModalComponent],
@@ -31,6 +32,14 @@ export class TaskListComponent implements OnInit {
   closeAddModal() {
     if (this.submitting()) return;
     this.isAddModalOpen.set(false);
+  }
+
+  removeTask(task: Task) {
+    this.store.removeTask(task.id)
+  }
+
+  editTask(task: Task) {
+    
   }
 
   async handleCreateTask(taskData: TaskFormValue): Promise<void> {

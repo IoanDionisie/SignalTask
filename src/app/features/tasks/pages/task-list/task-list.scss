@@ -100,3 +100,24 @@
   padding: 2.5rem 1rem !important;
   color: #697386;
 }
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.edit-task, .delete-task {
+  border-radius: 10px;
+  padding: 3px;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.edit-task {
+  background: rgb(32, 143, 151);
+}
+
+.delete-task {
+  background:#ff5e5e;
+}
