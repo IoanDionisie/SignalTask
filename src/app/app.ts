@@ -7,7 +7,8 @@ import { filter } from 'rxjs';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet, JsonPipe],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet
+  ],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

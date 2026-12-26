@@ -25,7 +25,7 @@ export class ResetPassword {
   });
 
   async submit(): Promise<void> {
-if (this.form.invalid || this.submitting()) return;
+  if (this.form.invalid || this.submitting()) return;
 
   this.submitting.set(true);
   this.errorMessage.set('');
@@ -35,6 +35,7 @@ if (this.form.invalid || this.submitting()) return;
     await this.auth.updatePassword(this.form.controls.password.value);
     this.successMessage.set('Password updated successfully.');
     this.form.reset();
+    await this.router.navigateByUrl('/auth/login')
   } catch (error) {
     this.errorMessage.set(
       error instanceof Error ? error.message : 'Unable to reset your password.',
