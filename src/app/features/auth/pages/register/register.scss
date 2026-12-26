@@ -4,13 +4,9 @@
 
 .register-page {
   box-sizing: border-box;
-  min-height: 100svh;
   display: grid;
   place-items: center;
   padding: 2rem 1rem;
-  background:
-    radial-gradient(ellipse at top left, #e0e7ff 0, transparent 48%),
-    #f6f7fb;
   color: #172033;
   font-family: system-ui, sans-serif;
 }
