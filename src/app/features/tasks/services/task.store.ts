@@ -1,6 +1,7 @@
 import { Injectable, inject, signal, computed } from '@angular/core';
 import { TaskApiService } from './taskapi.service';
 import { Task } from '../models/task.model';
+import { TaskFormValue } from '../components/task-form-modal/task-form-modal';
 
 @Injectable({ providedIn: 'root' })
 export class TaskStore {
@@ -33,6 +34,14 @@ export class TaskStore {
     const updated = await this.api.updateTask(task.id, { completed: !task.completed });
     this.tasksState.update(tasks =>
       tasks.map(t => (t.id === updated.id ? updated : t))
+    );
+  }
+
+  async editTask(id: number, task: TaskFormValue): Promise<void> {
+    const editedTask = await this.api.updateTask(id, task);
+
+    this.tasksState.update(tasks =>
+      tasks.map(t => (t.id === editedTask.id ? editedTask : t))
     );
   }
 

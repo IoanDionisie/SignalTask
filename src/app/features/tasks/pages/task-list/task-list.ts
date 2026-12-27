@@ -15,13 +15,14 @@ export class TaskListComponent implements OnInit {
   readonly modalError = signal('');
   readonly submitting = signal(false);
   readonly isAddModalOpen = signal(false);
+  readonly isEditModalOpen = signal(false);
 
-
+  readonly taskToEdit = signal<Task | null>(null);
+  
   store = inject(TaskStore);
 
   ngOnInit() {
     this.store.loadTasks();
-    console.log("tasks from store", this.store.tasks);
   }
 
   openAddModal() {
@@ -38,8 +39,16 @@ export class TaskListComponent implements OnInit {
     this.store.removeTask(task.id)
   }
 
-  editTask(task: Task) {
-    
+  openEditTaskModal(task: Task) {
+    this.modalError.set('');
+    this.isEditModalOpen.set(true);
+    this.taskToEdit.set(task);
+  }
+
+  closeEditTaskModal() {
+    if (this.submitting()) return;
+    this.isEditModalOpen.set(false);
+    this.taskToEdit.set(null);
   }
 
   async handleCreateTask(taskData: TaskFormValue): Promise<void> {
@@ -69,5 +78,26 @@ export class TaskListComponent implements OnInit {
       this.submitting.set(false);
     }
   }
-}
 
+  async handleEditTask(taskData: TaskFormValue): Promise<void> {
+    if (this.submitting()) return;  
+
+    const editingTask = this.taskToEdit();
+    if (!editingTask) return;
+
+    this.submitting.set(true);
+    this.modalError.set('');
+    
+    try {
+      // Update this call if your store.addTask also accepts taskData.description
+      await this.store.editTask(editingTask.id, taskData);
+      this.isEditModalOpen.set(false);
+    } catch (error) {
+      this.modalError.set(
+        error instanceof Error ? error.message : 'Unable to create task.'
+      );
+    } finally {
+      this.submitting.set(false);
+    }
+  }
+}

@@ -24,7 +24,7 @@
               </span>
             </td>
             <td class="actions">
-                <button class="edit-task" (click)="editTask(task)">Edit</button>
+                <button class="edit-task" (click)="openEditTaskModal(task)">Edit</button>
                 <button class="delete-task" (click)="removeTask(task)">Remove</button>
             </td>
           </tr>
@@ -51,5 +51,17 @@
     [errorMessage]="modalError()"
     (save)="handleCreateTask($event)"
     (cancel)="closeAddModal()"
+  />
+}
+
+@if (isEditModalOpen()) {
+  <app-task-form-modal
+    heading="Edit Task"
+    submitLabel="Modify Task"
+    [initialValue]="taskToEdit()"
+    [submitting]="submitting()"
+    [errorMessage]="modalError()"
+    (save)="handleEditTask($event)"
+    (cancel)="closeEditTaskModal()"
   />
 }

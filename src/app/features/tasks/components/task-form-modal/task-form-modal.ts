@@ -1,5 +1,6 @@
 import { Component, effect, inject, input, output } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Task } from '../../models/task.model';
 
 export interface TaskFormValue {
   title: string;
@@ -28,7 +29,7 @@ export class TaskFormModalComponent {
     // Customizable inputs
     readonly heading = input('New Task');
     readonly submitLabel = input('Create Task');
-    readonly initialValue = input<Partial<TaskFormValue> | null>(null);
+    readonly initialValue = input<Partial<Task> | null>(null);
     readonly submitting = input(false);
     readonly errorMessage = input('');
 

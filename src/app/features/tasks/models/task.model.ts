@@ -1,9 +1,9 @@
 export interface Task {
   id: number;
   title: string;
-  description?: string;
+  description: string | null; // Also note: Supabase returns null when empty
+  priority: 'low' | 'medium' | 'high'; // <-- Change from 'string' to this union type
   completed: boolean;
-  priority: string;
-  createdAt: Date;
-  updatedAt: Date;
+  created_at?: string;
+  user_id?: string;
 }
