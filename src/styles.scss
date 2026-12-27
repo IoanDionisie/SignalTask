@@ -49,3 +49,8 @@
 .mr-10 {
     margin-right: 10px;
 }
+
+[data-theme='forest'] {
+  --bg-page: url('/assets/background-forest.jpg');
+  /* ...other forest colors */
+}

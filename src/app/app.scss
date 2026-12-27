@@ -120,6 +120,12 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+
+  background: var(--bg-page);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* Keeps background still while scrolling tasks */
 }
 
 .main-content {

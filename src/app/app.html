@@ -16,6 +16,14 @@
       <button class="logout-button" type="button" (click)="logout()">
         Log out
       </button>
+          <select
+          aria-label="Select theme"
+          [value]="themeService.currentTheme()"
+          (change)="onThemeChange($event)">
+          @for (theme of themeService.availableThemes; track theme.id) {
+            <option [value]="theme.id">{{ theme.label }}</option>
+          }
+          </select>
     </div>
     }
   </header>
