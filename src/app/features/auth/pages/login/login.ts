@@ -60,7 +60,7 @@ export class Login {
         this.form.controls.email.value,
         this.form.controls.password.value,
       );
-      await this.router.navigateByUrl('/tasks');
+      await this.router.navigateByUrl('/dashboard');
     } catch (error) {
       this.errorMessage.set(
         error instanceof Error ? error.message : 'Sign-in failed.',

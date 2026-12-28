@@ -9,5 +9,5 @@ export const authPageGuard: CanActivateFn = async () => {
   const { data, error } = await supabase.client.auth.getSession();
   if (error) throw error;
 
-  return data.session ? router.createUrlTree(['/tasks']) : true;
+  return data.session ? router.createUrlTree(['/dashboard']) : true;
 };

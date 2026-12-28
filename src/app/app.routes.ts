@@ -9,9 +9,9 @@ export const routes: Routes = [
       import('./features/auth/auth.routes').then(m => m.AUTH_ROUTES),
   },
   {
-    path: 'tasks',
+    path: 'dashboard',
     loadChildren: () =>
-      import('./features/tasks/tasks.routes').then(m => m.TASK_ROUTES),
+      import('./features/dashboard/dashboard.routes').then(m => m.DASHBOARD_ROUTES),
   },
   {
     path: 'settings',
