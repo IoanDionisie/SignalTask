@@ -3,11 +3,11 @@
   <header class="navbar">
     <div class="app-logo">
       <img width="40" height="40" src="../assets/img.jpg" alt="image"/>
-      <a class="brand" routerLink="/tasks">SignalTask</a>
+      <a class="brand" routerLink="/dashboard">SignalTask</a>
     </div>
      @if (auth.user() && !isResetPasswordPage()) {
     <nav class="nav-links" aria-label="Main navigation">
-      <a routerLink="/tasks" routerLinkActive="active">Tasks</a>
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
       <a routerLink="/settings" routerLinkActive="active">Settings</a>
     </nav>
 

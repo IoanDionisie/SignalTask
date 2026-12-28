@@ -29,7 +29,6 @@ export class App {
         this.isResetPasswordPage.set(path === '/auth/reset-password');
 
         console.log('Current path:', path);
-        console.log('Reset page:', this.isResetPasswordPage());
       });
   }
 

@@ -1,0 +1,17 @@
+<div class="projects-container">
+    <h2> Your projects </h2>
+    <div class="projects-list"> 
+        @for (project of store.projects(); track project.id) {
+            <div class="project">
+             <div class="project-name"> {{ project.name }}</div>
+                <div class="actions">
+                    <button class="edit-task" (click)="openEditProjectModal(project)">Edit</button>
+                    <button class="delete-task" (click)="removeProject(project)">Remove</button>
+                </div>
+            </div>
+       
+        }  @empty {
+        <div class="empty-state"> No projects yet. Create your first project above to get started. </div>
+    }
+    </div>
+</div>

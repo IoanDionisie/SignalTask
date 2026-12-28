@@ -1,0 +1,47 @@
+:host {
+  display: block;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.dashboard-container {
+  display: grid;
+  grid-template-columns: 25% 75%;
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;       // Fills exact space left below navbar
+  overflow: hidden;
+}
+
+app-projects,
+app-task-list {
+  min-width: 0;
+  min-height: 0;      // Critical: allows child flex/scroll containers to shrink
+  height: 100%;
+  box-sizing: border-box;
+}
+
+app-projects {
+  border-right: 1px solid #e2e8f0;
+  padding: 20px;
+  box-sizing: border-box;
+  min-width: 0; // Prevents long project names from stretching the 25% column
+}
+
+app-task-list {
+  padding: 24px 32px;
+  box-sizing: border-box;
+  min-width: 0; // Prevents wide tables from overflowing the 75% column
+}
+
+/* Stack vertically on smaller screens */
+@media (max-width: 768px) {
+  .dashboard-container {
+    grid-template-columns: 1fr;
+  }
+
+  app-projects {
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+  }
+}

@@ -63,8 +63,8 @@
 [data-theme='forest'] {
   --bg-page: url('/assets/background-forest.jpg');
   --bg-surface: rgba(255, 255, 255, 0.9);
-  --text-primary: #143626;
-  --border-color: #cfe0d6;
+  --text-primary: white;
+  --border-color: #060606;
   --accent-primary: #16a34a;
 }
 
@@ -74,20 +74,21 @@
   box-sizing: border-box;
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-}
 
 body {
-  min-height: 100vh;
   background: var(--bg-page);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
   color: var(--text-primary);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
 }
 
 h1, h2, h3, p {
