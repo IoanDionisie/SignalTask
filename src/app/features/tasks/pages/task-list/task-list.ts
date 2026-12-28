@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { TaskStore } from '../../services/task.store';
 import { TaskFormModalComponent, TaskFormValue } from '../../components/task-form-modal/task-form-modal';
 import { Task } from '../../models/task.model';
@@ -17,7 +17,7 @@ export class TaskListComponent implements OnInit {
   readonly submitting = signal(false);
   readonly isAddModalOpen = signal(false);
   readonly isEditModalOpen = signal(false);
-
+  readonly tasksCompletedVisible = signal(false);
   readonly taskToEdit = signal<Task | null>(null);
   
   store = inject(TaskStore);
@@ -25,6 +25,11 @@ export class TaskListComponent implements OnInit {
   ngOnInit() {
     this.store.loadTasks();
   }
+
+  readonly filteredTasks = computed(() => {
+    const showCompleted = this.tasksCompletedVisible();
+    return this.store.tasks().filter((task) => task.completed === this.tasksCompletedVisible())
+  })
 
   openAddModal() {
     this.modalError.set('');
@@ -38,6 +43,15 @@ export class TaskListComponent implements OnInit {
 
   removeTask(task: Task) {
     this.store.removeTask(task.id)
+  }
+
+  finishTask(task: Task) {
+    const finishedTask = {
+      ...task,
+      completed: true
+    }
+
+    this.store.toggleTaskStatus(task.id, finishedTask);
   }
 
   openEditTaskModal(task: Task) {

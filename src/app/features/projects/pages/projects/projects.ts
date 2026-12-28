@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { TaskStore } from '../../services/project.store';
+import { ProjectStore } from '../../services/project.store';
 import { Project } from '../../models/project.model';
 
 @Component({
@@ -10,7 +10,7 @@ import { Project } from '../../models/project.model';
 })
 
 export class ProjectsComponent implements OnInit {      
-    store = inject(TaskStore);
+    store = inject(ProjectStore);
         
     ngOnInit() {
         this.store.loadProjects();

@@ -49,6 +49,17 @@
         </select>
       </div>
 
+      <div class="form-field">
+       <label for="task-status">Status</label>
+       <span
+          class="status-badge"
+          [class.completed]="form.get('completed')?.value"
+          [class.in-progress]="!form.get('completed')?.value">
+          {{ form.get('completed')?.value}}
+      </span>
+      </div>
+
+
       @if (errorMessage()) {
         <p class="error-text">{{ errorMessage() }}</p>
       }

@@ -2,10 +2,13 @@ import { Injectable, inject, signal, computed } from '@angular/core';
 import { TaskApiService } from './taskapi.service';
 import { Task } from '../models/task.model';
 import { TaskFormValue } from '../components/task-form-modal/task-form-modal';
+import { ProjectStore } from '../../projects/services/project.store';
 
 @Injectable({ providedIn: 'root' })
 export class TaskStore {
+
   private api = inject(TaskApiService);
+  private projectStore = inject(ProjectStore);
 
   // State signals
   private tasksState = signal<Task[]>([]);
@@ -27,17 +30,30 @@ export class TaskStore {
   }
 
  async addTask(title: string, priority: 'low' | 'medium' | 'high', description = ''): Promise<void> {
-  const newTask = await this.api.createTask(title, priority, description);
-  this.tasksState.update(current => [...current, newTask]);
-}
+    const projectId = this.projectStore.activeProjectId();
+    const newTask = await this.api.createTask(projectId, title, priority, description);
+    this.tasksState.update(current => [...current, newTask]);
+  }
+
   async toggleTask(task: Task): Promise<void> {
-    const updated = await this.api.updateTask(task.id, { completed: !task.completed });
-    this.tasksState.update(tasks =>
-      tasks.map(t => (t.id === updated.id ? updated : t))
+    const updated = await this.api.updateTask(task.id, {
+      completed: !task.completed,
+    });
+
+    this.tasksState.update((tasks) =>
+      tasks.map((t) => (t.id === updated.id ? updated : t))
     );
   }
 
   async editTask(id: number, task: TaskFormValue): Promise<void> {
+    const editedTask = await this.api.updateTask(id, task);
+
+    this.tasksState.update(tasks =>
+      tasks.map(t => (t.id === editedTask.id ? editedTask : t))
+    );
+  }
+
+  async toggleTaskStatus(id: number, task: Task): Promise<void> {
     const editedTask = await this.api.updateTask(id, task);
 
     this.tasksState.update(tasks =>

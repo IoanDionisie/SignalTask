@@ -6,6 +6,7 @@ export interface TaskFormValue {
   title: string;
   description: string;
   priority: 'low' | 'medium' | 'high';
+  completed?: boolean;
 }
 
 @Component({
@@ -35,6 +36,7 @@ export class TaskFormModalComponent {
         title: ['', [Validators.required, Validators.maxLength(120)]],
         description: [''],
         priority: ['medium' as 'low' | 'medium' | 'high', Validators.required], 
+        completed: ['']
     });
 
     constructor() {
@@ -45,6 +47,7 @@ export class TaskFormModalComponent {
                 title: value?.title ?? '',
                 description: value?.description ?? '',
                 priority: value?.priority ?? 'medium',
+                completed: value?.completed  == true ? 'Completed' : 'In Progress'
             })
         })
     }

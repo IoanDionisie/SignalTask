@@ -3,20 +3,22 @@ import { ProjectApiService } from './project.api';
 import { Project } from '../models/project.model';
 
 @Injectable({ providedIn: 'root' })
-export class TaskStore {
+export class ProjectStore {
     private api = inject(ProjectApiService);
 
     // State signals
     private projectsState = signal<Project[]>([]);
     private loadingState = signal<boolean>(false);
 
-    private activeProjectId = signal<number | null>(null);
+    private _activeProjectId = signal<number | null>(null);
 
     // Public read-only signals
     readonly projects = this.projectsState.asReadonly();
     readonly loading = this.loadingState.asReadonly();
     readonly pendingCount = computed(() => this.projectsState().filter(t => !t.completed).length);
     readonly activeProject = computed(() => this.projectsState().find(proj => proj.id === this.activeProjectId()) ?? null);
+
+    readonly activeProjectId = this._activeProjectId.asReadonly();
 
     async loadProjects(): Promise<void> {
         this.loadingState.set(true);
@@ -25,7 +27,7 @@ export class TaskStore {
             this.projectsState.set(projects);
 
             if (projects.length > 0 && this.activeProjectId() === null) {
-                this.activeProjectId.set(projects[0].id);
+                this._activeProjectId.set(projects[0].id);
             }
         } finally {
             this.loadingState.set(false);
@@ -35,7 +37,7 @@ export class TaskStore {
     async addProject(title: string, description = ''): Promise<void> {
         const newProject = await this.api.createProject(title, description);
         this.projectsState.update(current => [...current, newProject]);
-        this.activeProjectId.set(newProject.id);
+        this._activeProjectId.set(newProject.id);
     }
 
     async editProject(id: number, project: Project): Promise<void> {
@@ -52,7 +54,7 @@ export class TaskStore {
 
         if (this.activeProjectId() === id) {
             const remaining = this.projectsState();
-            this.activeProjectId.set(remaining.length > 0 ? remaining[0].id : null);
+            this._activeProjectId.set(remaining.length > 0 ? remaining[0].id : null);
         }
     }
 }

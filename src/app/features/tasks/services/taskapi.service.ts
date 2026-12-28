@@ -18,10 +18,11 @@ async getTasks(): Promise<Task[]> {
   return (data ?? []) as Task[];
 }
 
-  async createTask( title: string, priority: string, description = ''): Promise<Task> {
+  async createTask( projectId: number | null, title: string, priority: string, description = ''): Promise<Task> {
     const { data, error } = await this.supabase
       .from('tasks')
       .insert({
+        project_id: projectId,
         title: title.trim(),
         description: description.trim() || null,
         priority,
@@ -40,9 +41,11 @@ async getTasks(): Promise<Task[]> {
   }
 
   async updateTask(id: number, changes: Partial<Task>): Promise<Task> {
+    const { id: _ignoredId, created_at: _ignoredCreatedAt, ...safeChanges } = changes;
+
     const { data, error } = await this.supabase
       .from('tasks')
-      .update(changes)
+      .update(safeChanges)
       .eq('id', id)
       .select()
       .single();

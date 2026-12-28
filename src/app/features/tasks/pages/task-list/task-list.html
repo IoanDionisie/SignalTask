@@ -1,5 +1,14 @@
 <h2>List of tasks</h2>
 
+<div class="toggle-completed-tasks">
+  <button class="inprogress-tasks" (click)="tasksCompletedVisible.set(false)">
+    In Progress
+  </button>
+  <button class="completed-tasks" (click)="tasksCompletedVisible.set(true)">
+    Completed
+  </button>
+</div>
+
 <div class="table-card">
   <div class="table-responsive">
     <table class="tasks-table">
@@ -26,7 +35,9 @@
             <td class="actions">
                 <button class="edit-task" (click)="openEditTaskModal(task)">Edit</button>
                 <button class="delete-task" (click)="removeTask(task)">Remove</button>
-                      <!-- Preview -->
+                <button class="finish-task" (click)="finishTask(task)"> Finish </button>
+                  
+                <!-- Preview -->
                 <div *cdkDragPreview matchSize="true" class="container dragdrop-placeholder">
                   {{task.title}}
                 </div>
