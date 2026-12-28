@@ -160,3 +160,60 @@
   overflow-y: auto;
   overflow-x: auto;
 }
+
+.toggle-completed-tasks {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 16px;
+  /* Umbră subtilă pe tot grupul (funcționează și peste clip-path!) */
+  filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.08));
+
+  button {
+    position: relative;
+    border: none;
+    padding: 10px 26px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: #e2e8f0;
+    color: #475569;
+    transition: background 0.2s ease, color 0.2s ease;
+
+    &:hover:not(.active) {
+      background: #cbd5e1;
+      color: #1e293b;
+    }
+
+    &.active {
+      background: #5143c5; /* Culoarea ta mov/indigo din app.scss */
+      color: #ffffff;
+    }
+  }
+
+  /* Primul buton: rotunjit în stânga, tăiat diagonal în dreapta (\) */
+  .inprogress-tasks {
+    border-radius: 999px 0 0 999px;
+    padding-right: 30px;
+    clip-path: polygon(
+      0 0,
+      calc(100% - 14px) 0,
+      100% 100%,
+      0 100%
+    );
+  }
+
+  /* Al doilea buton: tăiat diagonal în stânga (\), rotunjit în dreapta */
+  .completed-tasks {
+    border-radius: 0 999px 999px 0;
+    padding-left: 30px;
+    /* Îl tragem spre stânga cu 9px (14px tăietura - 5px spațiul alb dintre ele) */
+    margin-left: -9px;
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 100%,
+      14px 100%
+    );
+  }
+}

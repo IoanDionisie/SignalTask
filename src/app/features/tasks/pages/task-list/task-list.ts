@@ -27,6 +27,7 @@ export class TaskListComponent implements OnInit {
   }
 
   readonly filteredTasks = computed(() => {
+    console.log("completed", this.tasksCompletedVisible());
     const showCompleted = this.tasksCompletedVisible();
     return this.store.tasks().filter((task) => task.completed === this.tasksCompletedVisible())
   })
