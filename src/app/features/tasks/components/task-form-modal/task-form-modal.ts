@@ -8,12 +8,6 @@ export interface TaskFormValue {
   priority: 'low' | 'medium' | 'high';
 }
 
-export interface TaskFormValue {
-  title: string;
-  description: string;
-  priority: 'low' | 'medium' | 'high';
-}
-
 @Component({
   selector: 'app-task-form-modal',
   standalone: true,

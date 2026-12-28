@@ -103,9 +103,10 @@ export class TaskListComponent implements OnInit {
   }
 
   drop(event: CdkDragDrop<string[]>) {
-     if (event.previousIndex === event.currentIndex) return;
-      const updatedTasks = [...this.store.tasks()];
-      moveItemInArray(updatedTasks, event.previousIndex, event.currentIndex);
-      this.store.reorderTasks(updatedTasks);
+    if (event.previousIndex === event.currentIndex) return;
+
+    const updatedTasks = [...this.store.tasks()];
+    moveItemInArray(updatedTasks, event.previousIndex, event.currentIndex);
+    this.store.reorderTasks(updatedTasks);
   }
 }

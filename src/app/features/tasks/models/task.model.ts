@@ -7,4 +7,5 @@ export interface Task {
   created_at?: string;
   user_id?: string;
   position?: number;
+  project_id: number;
 }
