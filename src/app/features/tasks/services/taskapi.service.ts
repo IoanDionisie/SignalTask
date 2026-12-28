@@ -9,8 +9,8 @@ async getTasks(): Promise<Task[]> {
   const { data, error } = await this.supabase
     .from('tasks')
     .select('*')
-    .order('created_at', { ascending: true }); // or .order('id', { ascending: true }) if you don't have created_at
-
+    .order('position', { ascending: true })
+    .order('created_at', { ascending: true }) // or .order('id', { ascending: true }) if you don't have created_at
   if (error) {
     throw new Error(error.message);
   }
@@ -58,5 +58,20 @@ async getTasks(): Promise<Task[]> {
       .eq('id', id);
 
     if (error) throw error;
+  }
+
+  async reorderTasks(orderedTasks: Task[]): Promise<void> {
+    const updates = orderedTasks.map((task, index) =>
+      this.supabase.from('tasks')
+      .update({position: index})
+      .eq('id', task.id)
+    );
+
+    const results = await Promise.all(updates);
+    const failed = results.find((res) => res.error);
+
+    if (failed?.error) {
+      throw new Error(failed.error.message);
+    }
   }
 }

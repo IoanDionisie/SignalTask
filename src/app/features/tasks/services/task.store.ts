@@ -49,4 +49,21 @@ export class TaskStore {
     await this.api.deleteTask(id);
     this.tasksState.update(tasks => tasks.filter(t => t.id !== id));
   }
+
+  async reorderTasks(updatedTasks: Task[]) {
+    const previousTasks = this.tasksState();
+
+    const reorderedWithPositions = updatedTasks.map((task, index) => ({
+      ...task, index
+    }));
+
+    this.tasksState.set(reorderedWithPositions);
+
+    try {
+      await this.api.reorderTasks(reorderedWithPositions);
+    } catch (error) {
+      this.tasksState.set(previousTasks);
+      throw error;
+    }
+  }
 }

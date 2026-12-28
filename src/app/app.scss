@@ -33,6 +33,7 @@
   font-size: 1.1rem;
   font-weight: 750;
   text-decoration: none;
+  margin-left: 5px;
 }
 
 .brand-mark {
@@ -119,8 +120,6 @@
 .app-shell {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-
   background: var(--bg-page);
   background-size: cover;
   background-position: center;

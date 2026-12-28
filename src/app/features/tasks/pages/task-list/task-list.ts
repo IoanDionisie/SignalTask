@@ -2,14 +2,15 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { TaskStore } from '../../services/task.store';
 import { TaskFormModalComponent, TaskFormValue } from '../../components/task-form-modal/task-form-modal';
 import { Task } from '../../models/task.model';
+import {CdkDragDrop, DragDropModule, moveItemInArray} from '@angular/cdk/drag-drop';
 
 @Component({
-  imports: [TaskFormModalComponent],
+  imports: [TaskFormModalComponent, DragDropModule],
   selector: 'app-task-list',
+  standalone: true,
   styleUrl: './task-list.scss',
   templateUrl: './task-list.html',
 })
-
 
 export class TaskListComponent implements OnInit {
   readonly modalError = signal('');
@@ -99,5 +100,12 @@ export class TaskListComponent implements OnInit {
     } finally {
       this.submitting.set(false);
     }
+  }
+
+  drop(event: CdkDragDrop<string[]>) {
+     if (event.previousIndex === event.currentIndex) return;
+      const updatedTasks = [...this.store.tasks()];
+      moveItemInArray(updatedTasks, event.previousIndex, event.currentIndex);
+      this.store.reorderTasks(updatedTasks);
   }
 }

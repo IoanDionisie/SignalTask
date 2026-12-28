@@ -50,7 +50,46 @@
     margin-right: 10px;
 }
 
+:root,
+[data-theme='light'] {
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --text-primary: #0f172a;
+  --border-color: #e2e8f0;
+  --accent-primary: #3b82f6;
+}
+
+/* 2. Forest Theme */
 [data-theme='forest'] {
   --bg-page: url('/assets/background-forest.jpg');
-  /* ...other forest colors */
+  --bg-surface: rgba(255, 255, 255, 0.9);
+  --text-primary: #143626;
+  --border-color: #cfe0d6;
+  --accent-primary: #16a34a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-page);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--text-primary);
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
 }

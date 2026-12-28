@@ -12,12 +12,12 @@
           <th class="col-priority">Actions</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody cdkDropList (cdkDropListDropped)="drop($event)">
         @for (task of store.tasks(); track task.id) {
-          <tr>
-            <td class="col-num">{{ $index + 1 }}</td>
-            <td class="col-title">{{ task.title }}</td>
-            <td class="col-desc">{{ task.description || '—' }}</td>
+          <tr cdkDrag cdkDragLockAxis="y">
+            <td cdkDragHandle class="col-num">{{ $index + 1 }}</td>
+            <td cdkDragHandle class="col-title">{{ task.title }}</td>
+            <td cdkDragHandle class="col-desc">{{ task.description || '—' }}</td>
             <td class="col-priority">
               <span class="priority-badge" [class]="'priority-' + (task.priority || 'low')">
                 {{ task.priority || 'low' }}
@@ -26,6 +26,10 @@
             <td class="actions">
                 <button class="edit-task" (click)="openEditTaskModal(task)">Edit</button>
                 <button class="delete-task" (click)="removeTask(task)">Remove</button>
+                      <!-- Preview -->
+                <div *cdkDragPreview matchSize="true" class="container dragdrop-placeholder">
+                  {{task.title}}
+                </div>
             </td>
           </tr>
         } @empty {

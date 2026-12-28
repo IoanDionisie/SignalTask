@@ -6,4 +6,5 @@ export interface Task {
   completed: boolean;
   created_at?: string;
   user_id?: string;
+  position?: number;
 }
