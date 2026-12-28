@@ -16,6 +16,34 @@ export class ProjectsComponent implements OnInit {
         this.store.loadProjects();
     }
 
+    async handleCreateProject(projectData: Project): Promise<void> {
+        // if (this.submitting()) return;
+    
+        // // 1. Check for duplicate title before calling the store
+        // const isDuplicate = this.store.tasks().some(
+        //   t => t.title.trim().toLowerCase() === taskData.title.toLowerCase()
+        // );
+        // if (isDuplicate) {
+        //   this.modalError.set('A task with this title already exists.');
+        //   return;
+        // }
+    
+        // this.submitting.set(true);
+        // this.modalError.set('');
+    
+        // try {
+        //   // Update this call if your store.addTask also accepts taskData.description
+        //   await this.store.addTask(taskData.title, taskData.priority, taskData.description);
+        //   this.isAddModalOpen.set(false);
+        // } catch (error) {
+        //   this.modalError.set(
+        //     error instanceof Error ? error.message : 'Unable to create task.'
+        //   );
+        // } finally {
+        //   this.submitting.set(false);
+        // }
+    }
+
     removeProject(project: Project) {
       //this.store.deleteProject(project.id);
     }

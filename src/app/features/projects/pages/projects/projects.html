@@ -1,5 +1,5 @@
 <div class="projects-container">
-    <h2> Your projects </h2>
+    <h2 class="title"> Your projects </h2>
     <div class="projects-list"> 
         @for (project of store.projects(); track project.id) {
             <div class="project">
@@ -12,6 +12,11 @@
        
         }  @empty {
         <div class="empty-state"> No projects yet. Create your first project above to get started. </div>
-    }
+        }
+    </div>
+    <div class="new-project flex-justify-end">
+        <button class="add-button">
+            Add Project
+        </button>
     </div>
 </div>
