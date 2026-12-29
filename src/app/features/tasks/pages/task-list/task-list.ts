@@ -19,12 +19,21 @@ export class TaskListComponent implements OnInit {
   readonly isEditModalOpen = signal(false);
   readonly tasksCompletedVisible = signal(false);
   readonly taskToEdit = signal<Task | null>(null);
-  
+
   store = inject(TaskStore);
 
   ngOnInit() {
     this.store.loadTasks();
   }
+
+  // Automatically stays in sync whenever `tasks` changes
+  readonly inProgressTasksCounter = computed(() => 
+    this.store.tasks().filter(task => task.status === 'In Progress' || task.status === 'Defined').length
+  );
+
+  readonly completedTasksCounter = computed(() => 
+    this.store.tasks().filter(task => task.status === 'Completed').length
+  );
 
   readonly filteredTasks = computed(() => {
     const showCompleted = this.tasksCompletedVisible();

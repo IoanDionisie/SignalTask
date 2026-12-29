@@ -6,7 +6,7 @@
     class="inprogress-tasks"
     [class.active]="!tasksCompletedVisible()"
     (click)="tasksCompletedVisible.set(false)">
-    In Progress
+    Defined / In Progress <span> ({{inProgressTasksCounter()}})</span>
   </button>
 
   <button
@@ -14,7 +14,7 @@
     class="completed-tasks"
     [class.active]="tasksCompletedVisible()"
     (click)="tasksCompletedVisible.set(true)">
-    Completed
+    Completed <span> ({{completedTasksCounter()}})</span>
   </button>
 </div>
 
