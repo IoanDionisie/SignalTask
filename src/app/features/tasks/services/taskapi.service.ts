@@ -18,7 +18,7 @@ async getTasks(): Promise<Task[]> {
   return (data ?? []) as Task[];
 }
 
-  async createTask( projectId: number | null, title: string, priority: string, description = ''): Promise<Task> {
+  async createTask( projectId: number | null, title: string, priority: string, description = '', status: string): Promise<Task> {
     const { data, error } = await this.supabase
       .from('tasks')
       .insert({
@@ -26,6 +26,7 @@ async getTasks(): Promise<Task[]> {
         title: title.trim(),
         description: description.trim() || null,
         priority,
+        status
       })
       .select()
       .single();

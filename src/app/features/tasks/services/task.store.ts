@@ -1,6 +1,6 @@
 import { Injectable, inject, signal, computed } from '@angular/core';
 import { TaskApiService } from './taskapi.service';
-import { Task } from '../models/task.model';
+import { Task, TaskStatus } from '../models/task.model';
 import { TaskFormValue } from '../components/task-form-modal/task-form-modal';
 import { ProjectStore } from '../../projects/services/project.store';
 
@@ -17,7 +17,7 @@ export class TaskStore {
   // Public read-only signals
   readonly tasks = this.tasksState.asReadonly();
   readonly loading = this.loadingState.asReadonly();
-  readonly pendingCount = computed(() => this.tasksState().filter(t => !t.completed).length);
+  readonly pendingCount = computed(() => this.tasksState().filter((t) => t.status !== 'Completed').length);
 
   async loadTasks(): Promise<void> {
     this.loadingState.set(true);
@@ -29,15 +29,18 @@ export class TaskStore {
     }
   }
 
- async addTask(title: string, priority: 'low' | 'medium' | 'high', description = ''): Promise<void> {
+ async addTask(title: string, priority: 'low' | 'medium' | 'high', description = '', status = 'Defined'): Promise<void> {
     const projectId = this.projectStore.activeProjectId();
-    const newTask = await this.api.createTask(projectId, title, priority, description);
+    const newTask = await this.api.createTask(projectId, title, priority, description, status);
     this.tasksState.update(current => [...current, newTask]);
   }
 
   async toggleTask(task: Task): Promise<void> {
+    const nextStatus: TaskStatus =
+      task.status === 'Completed' ? 'Defined' : 'Completed';
+
     const updated = await this.api.updateTask(task.id, {
-      completed: !task.completed,
+      status: nextStatus,
     });
 
     this.tasksState.update((tasks) =>

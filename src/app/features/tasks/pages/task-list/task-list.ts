@@ -27,10 +27,11 @@ export class TaskListComponent implements OnInit {
   }
 
   readonly filteredTasks = computed(() => {
-    console.log("completed", this.tasksCompletedVisible());
     const showCompleted = this.tasksCompletedVisible();
-    return this.store.tasks().filter((task) => task.completed === this.tasksCompletedVisible())
-  })
+    return this.store.tasks().filter((task) => 
+      showCompleted ? task.status === 'Completed' : task.status !== 'Completed'
+    );
+  });
 
   openAddModal() {
     this.modalError.set('');
@@ -84,7 +85,7 @@ export class TaskListComponent implements OnInit {
 
     try {
       // Update this call if your store.addTask also accepts taskData.description
-      await this.store.addTask(taskData.title, taskData.priority, taskData.description);
+      await this.store.addTask(taskData.title, taskData.priority, taskData.description, taskData.status);
       this.isAddModalOpen.set(false);
     } catch (error) {
       this.modalError.set(
@@ -103,6 +104,8 @@ export class TaskListComponent implements OnInit {
 
     this.submitting.set(true);
     this.modalError.set('');
+
+    console.log("task to edit", editingTask);
     
     try {
       // Update this call if your store.addTask also accepts taskData.description
@@ -120,8 +123,22 @@ export class TaskListComponent implements OnInit {
   drop(event: CdkDragDrop<string[]>) {
     if (event.previousIndex === event.currentIndex) return;
 
-    const updatedTasks = [...this.store.tasks()];
-    moveItemInArray(updatedTasks, event.previousIndex, event.currentIndex);
-    this.store.reorderTasks(updatedTasks);
-  }
+    // 1. Get the moved and target tasks from the currently visible (filtered) list
+    const visibleTasks = this.filteredTasks();
+    const movedTask = visibleTasks[event.previousIndex];
+    const targetTask = visibleTasks[event.currentIndex];
+
+    if (!movedTask || !targetTask) return;
+
+    // 2. Find their real indices inside the full store.tasks() array
+    const fullList = [...this.store.tasks()];
+    const realPreviousIndex = fullList.findIndex((t) => t.id === movedTask.id);
+    const realCurrentIndex = fullList.findIndex((t) => t.id === targetTask.id);
+
+    if (realPreviousIndex === -1 || realCurrentIndex === -1) return;
+
+    // 3. Move in the full array and persist
+    moveItemInArray(fullList, realPreviousIndex, realCurrentIndex);
+      this.store.reorderTasks(fullList);
+    }
 }

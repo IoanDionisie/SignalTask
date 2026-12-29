@@ -1,11 +1,12 @@
 import { Component, effect, inject, input, output } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Task } from '../../models/task.model';
+import { Task, TaskStatus } from '../../models/task.model';
 
 export interface TaskFormValue {
   title: string;
   description: string;
   priority: 'low' | 'medium' | 'high';
+  status: TaskStatus;
   completed?: boolean;
 }
 
@@ -16,53 +17,58 @@ export interface TaskFormValue {
   templateUrl: './task-form-modal.html',
   styleUrl: './task-form-modal.scss',
 })
-
 export class TaskFormModalComponent {
+  private readonly fb = inject(FormBuilder);
 
-    private readonly fb = inject(FormBuilder);
+  // Customizable inputs
+  readonly heading = input('New Task');
+  readonly submitLabel = input('Create Task');
+  readonly initialValue = input<Partial<Task> | null>(null);
+  readonly submitting = input(false);
+  readonly errorMessage = input('');
 
-    // Customizable inputs
-    readonly heading = input('New Task');
-    readonly submitLabel = input('Create Task');
-    readonly initialValue = input<Partial<Task> | null>(null);
-    readonly submitting = input(false);
-    readonly errorMessage = input('');
+  // Events emitted to parent
+  readonly save = output<TaskFormValue>();
+  readonly cancel = output<void>();
+  readonly removeTask = output<Partial<Task> | null>();
 
-    // Events emmited to parent 
-    readonly save = output<TaskFormValue>();
-    readonly cancel = output<void>();
+  readonly form = this.fb.nonNullable.group({
+    title: ['', [Validators.required, Validators.maxLength(120)]],
+    description: [''],
+    priority: ['medium' as 'low' | 'medium' | 'high', Validators.required],
+    status: ['Defined' as TaskStatus, Validators.required],
+  });
 
-    readonly form = this.fb.nonNullable.group({
-        title: ['', [Validators.required, Validators.maxLength(120)]],
-        description: [''],
-        priority: ['medium' as 'low' | 'medium' | 'high', Validators.required], 
-        completed: ['']
+  constructor() {
+    effect(() => {
+      const value = this.initialValue();
+      this.form.reset({
+        title: value?.title ?? '',
+        description: value?.description ?? '',
+        priority: value?.priority ?? 'medium',
+        status: value?.status ?? 'Defined',
+      });
     });
+  }
 
-    constructor() {
-        // Automatically populate or reset the form whenever initialValue changes
-        effect(() => {
-            const value = this.initialValue();
-            this.form.reset({
-                title: value?.title ?? '',
-                description: value?.description ?? '',
-                priority: value?.priority ?? 'medium',
-                completed: value?.completed  == true ? 'Completed' : 'In Progress'
-            })
-        })
+  onSubmit(): void {
+    if (this.form.invalid || this.submitting()) return;
+    const raw = this.form.getRawValue();
+    const trimmedTitle = raw.title.trim();
+    if (!trimmedTitle) return;
+
+    this.save.emit({
+      title: trimmedTitle,
+      description: raw.description.trim(),
+      priority: raw.priority,
+      status: raw.status
+    });
+  }
+
+  onRemove(): void {
+    const task = this.initialValue();
+    if (task && task.id != null) {
+      this.removeTask.emit(task);
     }
-
-      onSubmit(): void {
-        if (this.form.invalid || this.submitting()) return;
-
-        const raw = this.form.getRawValue();
-        const trimmedTitle = raw.title.trim();
-        if (!trimmedTitle) return;
-
-        this.save.emit({
-            title: trimmedTitle,
-            description: raw.description.trim(),
-            priority: raw.priority,
-        });
-    }
+  }
 }

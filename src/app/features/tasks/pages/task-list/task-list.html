@@ -35,17 +35,14 @@
           <tr cdkDrag cdkDragLockAxis="y">
             <td cdkDragHandle class="col-num">{{ $index + 1 }}</td>
             <td cdkDragHandle class="col-title">{{ task.title }}</td>
-            <td cdkDragHandle class="col-desc">{{ task.description || '—' }}</td>
+            <td cdkDragHandle class="col-desc">{{ task.description?.slice(0,90) + '...' || '—' }}</td>
             <td class="col-priority">
               <span class="priority-badge" [class]="'priority-' + (task.priority || 'low')">
                 {{ task.priority || 'low' }}
               </span>
             </td>
             <td class="actions">
-                <button class="edit-task" (click)="openEditTaskModal(task)">Edit</button>
-                <button class="delete-task" (click)="removeTask(task)">Remove</button>
-                <button class="finish-task" (click)="finishTask(task)"> Finish </button>
-                  
+                <button class="view-task" (click)="openEditTaskModal(task)"> View Task</button>
                 <!-- Preview -->
                 <div *cdkDragPreview matchSize="true" class="container dragdrop-placeholder">
                   {{task.title}}
@@ -87,5 +84,6 @@
     [errorMessage]="modalError()"
     (save)="handleEditTask($event)"
     (cancel)="closeEditTaskModal()"
+    (removeTask)="removeTask(taskToEdit()!)"
   />
 }
