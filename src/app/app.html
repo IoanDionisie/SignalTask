@@ -12,18 +12,37 @@
     </nav>
 
     <div class="account-controls">
-      <span class="user-email">{{ auth.user()?.email }}</span>
-      <button class="logout-button" type="button" (click)="logout()">
-        Log out
-      </button>
-          <select
-          aria-label="Select theme"
-          [value]="themeService.currentTheme()"
-          (change)="onThemeChange($event)">
-          @for (theme of themeService.availableThemes; track theme.id) {
-            <option [value]="theme.id">{{ theme.label }}</option>
-          }
-          </select>
+      <div class="user-chip" (click)="toggleDropdown($event)">
+        <div class="profile-pic-container">
+          <img src="assets/user-avatar.svg" alt="Description of icon" width="60%" height="60%"/>
+        </div>
+        <span class="user-email">{{ auth.user()?.email }}</span>
+        <i class="caret fa-solid fa-caret-down"></i>
+      </div>
+      <ul class="dropdown" [style]="this.isDropdownOpen() ? 'display: block' :'display:none'">
+        <li class="dropdown-elem" (click)="viewAccount()">
+          <i class="fa fa-user margin-right-10" aria-hidden="true"></i>
+          Your Account
+        </li>
+        <li class="dropdown-elem" (click)="viewSettings()">
+          <i class="fa fa-gear margin-right-10"></i>
+          Settings
+        </li>
+        <li class="dropdown-elem" (click)="logout()">
+          <i class="fa fa-sign-out margin-right-10" aria-hidden="true"></i>
+          Log out
+        </li>
+    </ul>
+
+      <select
+      style="display: none;"
+      aria-label="Select theme"
+      [value]="themeService.currentTheme()"
+      (change)="onThemeChange($event)">
+      @for (theme of themeService.availableThemes; track theme.id) {
+        <option [value]="theme.id">{{ theme.label }}</option>
+      }
+      </select>
     </div>
     }
   </header>

@@ -31,7 +31,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: 0 clamp(1rem, 5vw, 4rem);
+  padding: 0 clamp(1rem, 1vw, 4rem);
   border-bottom: 1px solid rgb(220 224 235 / 75%);
   background: rgb(255 255 255 / 82%);
   backdrop-filter: blur(12px);
@@ -110,7 +110,7 @@
 }
 
 .user-email {
-  color: #687186;
+  color: white;
   font-size: 0.9rem;
 }
 
@@ -144,3 +144,67 @@
     }
   }
 }
+
+.dropdown {
+  position: absolute;
+  right: 0;
+  color: black;
+  background: white;
+  list-style-type: none;
+  min-width: 200px;
+  top: 32px;
+}
+
+.user-chip {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  background: #5143c5;
+  border-radius: 30px;
+  padding: 0 8px;
+
+  .profile-pic-container {
+    width: 45px;
+    height: 45px;
+    border-radius: 30px;
+    margin-right: 5px;
+    display: flex;
+    align-items: center;
+  }
+
+  .caret { 
+    margin-left: 5px;
+  }
+}
+
+.account-controls {
+  position: relative;
+
+  ul {
+    padding: 0;
+    border-radius: 20px;
+  }
+
+  li {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    padding: 10px 10px;
+    cursor: pointer;
+  }
+
+  li:not(:last-child) {
+    border-bottom: 1px solid hsla(261, 76%, 26%, 0.282);
+  }
+
+  li:hover {
+    color: #5143c5;
+  }
+}
+
+.user-chip:hover {
+  opacity: 0.9;
+}
+

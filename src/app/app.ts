@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet, Router, NavigationEnd } from '@angular/router';
 import { AuthService } from './features/auth/services/auth.service';
 import { JsonPipe } from '@angular/common';
@@ -18,6 +18,9 @@ export class App {
   private readonly router = inject(Router);
   readonly themeService = inject(ThemeService);
 
+  private readonly elementRef = inject(ElementRef);
+  protected readonly isDropdownOpen = signal(false);
+
 
   readonly isResetPasswordPage = signal(false);
 
@@ -32,6 +35,24 @@ export class App {
       });
   }
 
+  protected toggleDropdown(event: MouseEvent) {
+    event.stopPropagation();
+    this.isDropdownOpen.update(open => !open);
+    console.log(this.isDropdownOpen());
+  }
+
+  @HostListener('document:click', ['$event'])
+  protected onDocumentClick(event: MouseEvent) {
+    // Only run the check if the dropdown is currently open
+    if (!this.isDropdownOpen()) return;
+
+    const clickedInside = this.elementRef.nativeElement.contains(event.target as Node);
+    if (!clickedInside) {
+      this.isDropdownOpen.set(false);
+    }
+    console.log(this.isDropdownOpen());
+  }
+
   onThemeChange(event: Event): void {
     const select = event.target as HTMLSelectElement;
     this.themeService.setTheme(select.value as AppTheme);
@@ -44,5 +65,13 @@ export class App {
   async logout(): Promise<void> {
     await this.auth.signOut();
     await this.router.navigateByUrl('/auth/login');
+  }
+
+  viewAccount() {
+
+  }
+
+  viewSettings() {
+    
   }
 }
