@@ -1,6 +1,8 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ProjectStore } from '../../services/project.store';
 import { Project } from '../../models/project.model';
+import { MatDialog } from '@angular/material/dialog';
+import { DeleteConfirmationDialog } from '../../../../shared/components/delete-confirmation-modal';
 
 @Component({
   selector: 'app-projects',
@@ -11,7 +13,8 @@ import { Project } from '../../models/project.model';
 
 export class ProjectsComponent implements OnInit {      
     store = inject(ProjectStore);
-        
+      readonly dialog = inject(MatDialog);
+      
     ngOnInit() {
         this.store.loadProjects();
     }
@@ -45,7 +48,14 @@ export class ProjectsComponent implements OnInit {
     }
 
     removeProject(project: Project) {
-      //this.store.deleteProject(project.id);
+        if (project && project.id != null) {
+          const dialogRef = this.dialog.open(DeleteConfirmationDialog, {data: 'project'});
+          dialogRef.afterClosed().subscribe(result => {
+            if (result == true) {
+             this.store.deleteProject(project.id);
+            }
+          });
+        }
     }
 
     openEditProjectModal(project: Project) {

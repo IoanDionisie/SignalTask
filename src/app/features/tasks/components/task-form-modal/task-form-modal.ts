@@ -1,6 +1,8 @@
 import { Component, effect, inject, input, output } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Task, TaskStatus } from '../../models/task.model';
+import { MatDialog } from '@angular/material/dialog';
+import { DeleteConfirmationDialog } from '../../../../shared/components/delete-confirmation-modal';
 
 export interface TaskFormValue {
   title: string;
@@ -31,6 +33,7 @@ export class TaskFormModalComponent {
   readonly save = output<TaskFormValue>();
   readonly cancel = output<void>();
   readonly removeTask = output<Partial<Task> | null>();
+  readonly dialog = inject(MatDialog);
 
   readonly form = this.fb.nonNullable.group({
     title: ['', [Validators.required, Validators.maxLength(120)]],
@@ -68,7 +71,12 @@ export class TaskFormModalComponent {
   onRemove(): void {
     const task = this.initialValue();
     if (task && task.id != null) {
-      this.removeTask.emit(task);
+      const dialogRef = this.dialog.open(DeleteConfirmationDialog, {data: 'task'});
+      dialogRef.afterClosed().subscribe(result => {
+        if (result == true) {
+          this.removeTask.emit(task);
+        }
+      });
     }
   }
 }

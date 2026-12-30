@@ -113,8 +113,6 @@ export class TaskListComponent implements OnInit {
 
     this.submitting.set(true);
     this.modalError.set('');
-
-    console.log("task to edit", editingTask);
     
     try {
       // Update this call if your store.addTask also accepts taskData.description

@@ -9,11 +9,20 @@
         height: 80%;
         .project {
             display: flex;
-        
             justify-content: space-between;
             overflow-y: auto;
+
+            .project-name {
+                font-size: 1.2rem;  
+            }
         }
     }
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    min-width: 130px;
 }
 
 

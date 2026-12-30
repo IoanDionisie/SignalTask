@@ -182,3 +182,160 @@ p {
 .margin-right-10 {
   margin-right: 10px;
 }
+
+:root {
+  /* Primary (Purple/Indigo) */
+  --btn-primary-bg: #6254d9;
+  --btn-primary-hover: #5143c5;
+  --btn-primary-text: #ffffff;
+  --btn-primary-ring: rgb(98 84 217 / 35%);
+
+  /* Delete / Danger (Soft Red) */
+  --btn-delete-bg: #fef2f2;
+  --btn-delete-hover: #fee2e2;
+  --btn-delete-text: #b91c1c;
+  --btn-delete-border: #fecaca;
+  --btn-delete-ring: rgb(220 38 38 / 25%);
+
+  /* Edit / Info (Soft Blue) */
+  --btn-edit-bg: #eff6ff;
+  --btn-edit-hover: #dbeafe;
+  --btn-edit-text: #1d4ed8;
+  --btn-edit-border: #bfdbfe;
+  --btn-edit-ring: rgb(29 78 216 / 25%);
+}
+
+/* Shared Base Styles */
+.primary-button,
+.delete-button,
+.edit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
+
+/* Variant Colors */
+.primary-button {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: 1px solid transparent;
+
+  &:hover:not(:disabled) {
+    background: var(--btn-primary-hover);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--btn-primary-ring);
+    outline-offset: 2px;
+  }
+}
+
+.delete-button {
+  background: var(--btn-delete-bg);
+  color: var(--btn-delete-text);
+  border: 1px solid var(--btn-delete-border);
+
+  &:hover:not(:disabled) {
+    background: var(--btn-delete-hover);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--btn-delete-ring);
+    outline-offset: 2px;
+  }
+}
+
+.edit-button {
+  background: var(--btn-edit-bg);
+  color: var(--btn-edit-text);
+  border: 1px solid var(--btn-edit-border);
+
+  &:hover:not(:disabled) {
+    background: var(--btn-edit-hover);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--btn-edit-ring);
+    outline-offset: 2px;
+  }
+}
+
+button[mat-button],
+button[mat-flat-button],
+button[mat-stroked-button],
+button[mat-raised-button] {
+    cursor: pointer;    
+
+    &.app-btn {
+        min-width: 90px;
+        height: 38px;
+        padding: 0 18px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: 0.2px;
+        transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+        &:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        box-shadow: none;
+        }
+  }
+
+  /* Primary Action (Save, Confirm, Submit) */
+  &.btn-primary {
+    background-color: #2563eb;
+    color: #ffffff;
+
+    &:hover:not(:disabled) {
+      background-color: #1d4ed8;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+    }
+  }
+
+  /* Destructive Action (Delete, Remove) */
+  &.btn-danger {
+    background-color: #dc2626;
+    color: #ffffff;
+
+    &:hover:not(:disabled) {
+      background-color: #b91c1c;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35);
+    }
+  }
+
+  /* Secondary / Neutral Action (Cancel, Close, Back) */
+  &.btn-cancel {
+    color: #4b5563;
+    border: 1px solid #d1d5db;
+    background-color: #ffffff;
+
+    &:hover:not(:disabled) {
+      background-color: #f3f4f6;
+      border-color: #9ca3af;
+    }
+  }
+}
