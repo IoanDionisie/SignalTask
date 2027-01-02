@@ -1,0 +1,17 @@
+ <div class="toast-wrapper" aria-live="polite">
+      @for (toast of notificationService.toasts(); track toast.id) {
+        <div class="toast" [class]="toast.type">
+          <div class="toast-content">
+            <span>{{ toast.message }}</span>
+            <button type="button" (click)="notificationService.remove(toast.id)">×</button>
+          </div>
+
+          @if (toast.duration > 0) {
+            <div 
+              class="progress-bar" 
+              [style.animation-duration.ms]="toast.duration">
+            </div>
+          }
+        </div>
+      }
+    </div>

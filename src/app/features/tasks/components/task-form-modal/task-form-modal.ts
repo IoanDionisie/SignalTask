@@ -2,7 +2,9 @@ import { Component, effect, inject, input, output } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Task, TaskStatus } from '../../models/task.model';
 import { MatDialog } from '@angular/material/dialog';
-import { DeleteConfirmationDialog } from '../../../../shared/components/delete-confirmation-modal';
+import { DeleteConfirmationDialog } from '../../../../shared/components/delete-confirmation/delete-confirmation-modal';
+import { NotificationService } from '../../../../services/notification.service';
+import { NOTIFICATION_MESSAGES } from '../../../../core/constants/notification-messages';
 
 export interface TaskFormValue {
   title: string;
@@ -21,6 +23,7 @@ export interface TaskFormValue {
 })
 export class TaskFormModalComponent {
   private readonly fb = inject(FormBuilder);
+  private readonly notifications = inject(NotificationService);
 
   // Customizable inputs
   readonly heading = input('New Task');

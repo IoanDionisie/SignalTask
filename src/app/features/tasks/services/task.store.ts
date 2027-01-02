@@ -3,12 +3,15 @@ import { TaskApiService } from './taskapi.service';
 import { Task, TaskStatus } from '../models/task.model';
 import { TaskFormValue } from '../components/task-form-modal/task-form-modal';
 import { ProjectStore } from '../../projects/services/project.store';
+import { NotificationService } from '../../../services/notification.service';
+import { NOTIFICATION_MESSAGES } from '../../../core/constants/notification-messages';
 
 @Injectable({ providedIn: 'root' })
 export class TaskStore {
 
   private api = inject(TaskApiService);
   private projectStore = inject(ProjectStore);
+  private notifications = inject(NotificationService);
 
   // State signals
   private tasksState = signal<Task[]>([]);
@@ -29,11 +32,29 @@ export class TaskStore {
     }
   }
 
- async addTask(title: string, priority: 'low' | 'medium' | 'high', description = '', status = 'Defined'): Promise<void> {
-    const projectId = this.projectStore.activeProjectId();
-    const newTask = await this.api.createTask(projectId, title, priority, description, status);
-    this.tasksState.update(current => [...current, newTask]);
-  }
+ // 1. In TaskStore (task.store.ts)
+async addTask(
+  title: string,
+  priority: 'low' | 'medium' | 'high',
+  description = '',
+  status = 'Defined'
+): Promise<void> {
+  const projectId = this.projectStore.activeProjectId();
+  // Calculate the next position at the end of the list
+  const nextPosition = this.tasksState().length;
+
+  const newTask = await this.api.createTask(
+    projectId,
+    title,
+    priority,
+    description,
+    status,
+    nextPosition
+  );
+
+  this.tasksState.update((current) => [...current, newTask]);
+  this.notifications.showSuccess(NOTIFICATION_MESSAGES.TASK.CREATED);
+}
 
   async toggleTask(task: Task): Promise<void> {
     const nextStatus: TaskStatus =
@@ -54,6 +75,7 @@ export class TaskStore {
     this.tasksState.update(tasks =>
       tasks.map(t => (t.id === editedTask.id ? editedTask : t))
     );
+    this.notifications.showSuccess(NOTIFICATION_MESSAGES.TASK.UPDATED);
   }
 
   async toggleTaskStatus(id: number, task: Task): Promise<void> {
@@ -67,6 +89,7 @@ export class TaskStore {
   async removeTask(id: number): Promise<void> {
     await this.api.deleteTask(id);
     this.tasksState.update(tasks => tasks.filter(t => t.id !== id));
+    this.notifications.showSuccess(NOTIFICATION_MESSAGES.TASK.DELETED);
   }
 
   async reorderTasks(updatedTasks: Task[]) {

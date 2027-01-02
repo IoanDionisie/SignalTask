@@ -1,10 +1,13 @@
 import { Injectable, inject, signal, computed } from '@angular/core';
 import { ProjectApiService } from './project.api';
 import { Project } from '../models/project.model';
+import { NotificationService } from '../../../services/notification.service';
+import { NOTIFICATION_MESSAGES } from '../../../core/constants/notification-messages';
 
 @Injectable({ providedIn: 'root' })
 export class ProjectStore {
     private api = inject(ProjectApiService);
+    private notifications = inject(NotificationService);
 
     // State signals
     private projectsState = signal<Project[]>([]);
@@ -38,6 +41,7 @@ export class ProjectStore {
         const newProject = await this.api.createProject(title, description);
         this.projectsState.update(current => [...current, newProject]);
         this._activeProjectId.set(newProject.id);
+        this.notifications.showSuccess(NOTIFICATION_MESSAGES.PROJECT.CREATED);
     }
 
     async editProject(id: number, project: Project): Promise<void> {
@@ -46,6 +50,7 @@ export class ProjectStore {
         this.projectsState.update(projects =>
         projects.map(p => (p.id === editedProject.id ? editedProject : p))
         );
+        this.notifications.showSuccess(NOTIFICATION_MESSAGES.PROJECT.UPDATED);
     }
 
     async deleteProject(id: number): Promise<void> {
@@ -56,5 +61,6 @@ export class ProjectStore {
             const remaining = this.projectsState();
             this._activeProjectId.set(remaining.length > 0 ? remaining[0].id : null);
         }
+        this.notifications.showSuccess(NOTIFICATION_MESSAGES.PROJECT.DELETED);
     }
 }

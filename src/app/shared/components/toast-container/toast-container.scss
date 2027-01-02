@@ -1,0 +1,59 @@
+.toast-wrapper {
+    position: fixed;
+    top:6rem;
+    right: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 1000;
+}
+
+.toast {
+    position: relative;
+    overflow: hidden; /* Clips the progress bar to the rounded corners */
+    border-radius: 6px;
+    color: #fff;
+    min-width: 260px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    opacity: 0.86;
+}
+
+.toast-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem 0.9rem; /* Extra bottom padding for the bar */
+}
+
+.success { background-color: #16a34a; }
+.error { background-color: #dc2626; }
+
+button {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 1.25rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.75);
+    transform-origin: left; /* Anchors left side so right edge shrinks inward */
+    animation: shrink-left linear forwards;
+}
+
+@keyframes shrink-left {
+    from {
+    transform: scaleX(1);
+    }
+    to {
+    transform: scaleX(0);
+    }
+}

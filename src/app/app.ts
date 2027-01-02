@@ -1,15 +1,15 @@
 import { Component, ElementRef, HostListener, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet, Router, NavigationEnd } from '@angular/router';
 import { AuthService } from './features/auth/services/auth.service';
-import { JsonPipe } from '@angular/common';
 import { filter } from 'rxjs';
 import { AppTheme, ThemeService } from './services/theme.service';
+import { ToastContainerComponent } from './shared/components/toast-container/toast-container';
+import { NotificationService } from './services/notification.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet
-  ],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, ToastContainerComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -17,6 +17,7 @@ export class App {
   readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   readonly themeService = inject(ThemeService);
+  private notifications = inject(NotificationService);
 
   private readonly elementRef = inject(ElementRef);
   protected readonly isDropdownOpen = signal(false);
@@ -30,15 +31,12 @@ export class App {
       .subscribe(event => {
         const path = event.urlAfterRedirects.split(/[?#]/, 1)[0];
         this.isResetPasswordPage.set(path === '/auth/reset-password');
-
-        console.log('Current path:', path);
       });
   }
 
   protected toggleDropdown(event: MouseEvent) {
     event.stopPropagation();
     this.isDropdownOpen.update(open => !open);
-    console.log(this.isDropdownOpen());
   }
 
   @HostListener('document:click', ['$event'])
@@ -50,7 +48,6 @@ export class App {
     if (!clickedInside) {
       this.isDropdownOpen.set(false);
     }
-    console.log(this.isDropdownOpen());
   }
 
   onThemeChange(event: Event): void {
@@ -59,7 +56,7 @@ export class App {
   }
 
   ngOnInit() {
-       console.log("User logged in is", this.auth);
+    console.log("User logged in is", this.auth);
   }
 
   async logout(): Promise<void> {

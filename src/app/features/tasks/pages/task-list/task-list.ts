@@ -52,8 +52,21 @@ export class TaskListComponent implements OnInit {
     this.isAddModalOpen.set(false);
   }
 
-  removeTask(task: Task) {
-    this.store.removeTask(task.id)
+  async removeTask(task: Task) {
+    if (this.submitting()) return;
+    this.submitting.set(true);
+
+    try {
+      await this.store.removeTask(task.id);
+      this.isEditModalOpen.set(false);
+      this.taskToEdit.set(null);
+    } catch (error) {
+      this.modalError.set(
+        error instanceof Error ? error.message : 'Unable to delete task.'
+      );
+    } finally {
+      this.submitting.set(false);
+    }
   }
 
   finishTask(task: Task) {
